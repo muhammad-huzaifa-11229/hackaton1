@@ -1,0 +1,98 @@
+# Content API Contract
+
+## Purpose
+Define the API contract for accessing book content that will be used by the RAG chatbot system.
+
+## Endpoints
+
+### GET /api/content/modules
+Retrieve list of all available modules
+
+**Request**: No parameters required
+
+**Response**:
+```json
+{
+  "modules": [
+    {
+      "id": "physical-ai-humanoid-robotics",
+      "title": "Physical AI & Humanoid Robotics",
+      "description": "Module covering ROS 2 as the robotic nervous system",
+      "chapters_count": 3,
+      "created_at": "2025-12-16"
+    }
+  ]
+}
+```
+
+### GET /api/content/modules/{moduleId}
+Retrieve information about a specific module
+
+**Request Parameters**:
+- moduleId: The unique identifier for the module
+
+**Response**:
+```json
+{
+  "id": "physical-ai-humanoid-robotics",
+  "title": "Physical AI & Humanoid Robotics",
+  "description": "Module covering ROS 2 as the robotic nervous system",
+  "chapters": [
+    {
+      "id": "chapter-1-ros2-fundamentals",
+      "title": "ROS 2 Fundamentals",
+      "position": 1,
+      "content_preview": "Introduction to ROS 2 architecture and purpose..."
+    },
+    {
+      "id": "chapter-2-ai-agents-ros2",
+      "title": "AI Agents to ROS 2",
+      "position": 2,
+      "content_preview": "Bridging Python AI agents via rclpy..."
+    },
+    {
+      "id": "chapter-3-urdf-humanoids",
+      "title": "URDF for Humanoids",
+      "position": 3,
+      "content_preview": "Purpose of URDF and software representation of robot body..."
+    }
+  ]
+}
+```
+
+### GET /api/content/chapters/{chapterId}
+Retrieve specific chapter content
+
+**Request Parameters**:
+- chapterId: The unique identifier for the chapter
+
+**Response**:
+```json
+{
+  "id": "chapter-1-ros2-fundamentals",
+  "title": "ROS 2 Fundamentals",
+  "module_id": "physical-ai-humanoid-robotics",
+  "content": "# ROS 2 Fundamentals\n\n## Architecture and Purpose\n...",
+  "position": 1,
+  "word_count": 1250,
+  "estimated_reading_time": "5 minutes"
+}
+```
+
+## Error Responses
+
+### 404 Not Found
+```json
+{
+  "error": "Resource not found",
+  "message": "The requested content does not exist"
+}
+```
+
+### 500 Internal Server Error
+```json
+{
+  "error": "Internal server error",
+  "message": "An unexpected error occurred while processing your request"
+}
+```
